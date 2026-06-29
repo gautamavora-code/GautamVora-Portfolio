@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gautam Vora — UX Design Case Studies</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #0c0f1a;
+    --ink-2:      #1c2340;
+    --ink-3:      #2e3a5e;
+    --muted:      #6b728e;
+    --paper:      #f5f4f0;
+    --white:      #ffffff;
+    --cream:      #faf9f5;
+    --accent:     #4338ca;
+    --accent-l:   #818cf8;
+    --accent-w:   #eef2ff;
+    --teal:       #0d9488;
+    --teal-w:     #f0fafa;
+    --amber:      #d97706;
+    --amber-w:    #fffbeb;
+    --rose:       #e11d48;
+    --rose-w:     #fff1f2;
+    --violet:     #7c3aed;
+    --border:     rgba(12,15,26,.1);
+    --border-m:   rgba(12,15,26,.18);
+    --r:          12px;
+    --r-lg:       20px;
+    --r-xl:       28px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(245,244,240,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+  .brand-dot {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-dot svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-link {
+    font-size: 13px; color: var(--muted); font-weight: 500;
+    padding: 6px 14px; border-radius: 8px;
+    transition: all .15s;
+  }
+  .nav-link:hover { color: var(--ink); background: rgba(67,56,202,.07); }
+  .nav-cta {
+    background: var(--ink); color: #fff;
+    padding: 7px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    transition: all .15s;
+  }
+  .nav-cta:hover { background: var(--ink-2); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 120px 40px 100px;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-w); border: 1px solid #c7d2fe;
+    border-radius: 100px; padding: 5px 14px 5px 10px;
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    letter-spacing: .5px; text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp .6s ease both;
+  }
+  .eyebrow-pip {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 6.5vw, 88px);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -2px;
+    color: var(--ink);
+    max-width: 860px;
+    animation: fadeUp .7s ease .1s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px; color: var(--muted);
+    max-width: 520px; line-height: 1.75;
+    margin-top: 28px;
+    animation: fadeUp .7s ease .2s both;
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 32px;
+    margin-top: 56px; flex-wrap: wrap;
+    animation: fadeUp .7s ease .3s both;
+  }
+  .hero-stat { }
+  .hs-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 36px; color: var(--ink); font-weight: 500;
+    letter-spacing: -1px; line-height: 1;
+  }
+  .hs-num span { font-size: 22px; color: var(--accent); }
+  .hs-label { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+  .hero-div { width: 1px; height: 48px; background: var(--border-m); }
+
+  .hero-scroll {
+    position: absolute; right: 40px; bottom: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 10px; color: var(--muted); font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    animation: fadeIn 1s ease .8s both;
+  }
+  .scroll-line {
+    width: 1px; height: 48px; background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--ink);
+    padding: 18px 0; overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 32px;
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,.45);
+    letter-spacing: .4px; white-space: nowrap;
+  }
+  .marquee-pip { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-l); opacity: .6; }
+
+  /* ── SECTION SHELL ── */
+  .section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+
+  .sec-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; font-weight: 700; color: var(--accent);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .sec-label::before {
+    content: ''; width: 20px; height: 1.5px;
+    background: var(--accent); border-radius: 1px;
+  }
+
+  .sec-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 300; color: var(--ink);
+    letter-spacing: -1px; line-height: 1.12;
+    max-width: 600px;
+  }
+  .sec-title em { font-style: italic; color: var(--accent); }
+
+  .sec-body {
+    font-size: 15px; color: var(--muted);
+    max-width: 520px; line-height: 1.8;
+    margin-top: 16px;
+  }
+
+  /* ── CASE STUDY CARDS ── */
+  .studies-header {
+    padding: 100px 40px 48px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .cards-grid {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 40px 100px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .cs-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+  }
+  .cs-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(12,15,26,.1), 0 4px 16px rgba(12,15,26,.06);
+  }
+  .cs-card.featured {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .cs-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .cs-card:not(.featured) .cs-visual {
+    height: 220px;
+  }
+  .cs-card.featured .cs-visual {
+    width: 52%; flex-shrink: 0;
+    min-height: 400px;
+  }
+
+  .cs-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Card 1 — Portfolio (featured) */
+  .bg-portfolio {
+    background: linear-gradient(135deg, #0f1629 0%, #1a2952 50%, #0f1629 100%);
+  }
+  .bg-portfolio .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .bg-portfolio .orb {
+    position: absolute; border-radius: 50%;
+    pointer-events: none;
+  }
+  .bg-portfolio .orb-1 { width: 240px; height: 240px; top: -60px; right: 20px; background: radial-gradient(circle, rgba(99,102,241,.3) 0%, transparent 70%); }
+  .bg-portfolio .orb-2 { width: 180px; height: 180px; bottom: -40px; left: 30px; background: radial-gradient(circle, rgba(13,148,136,.2) 0%, transparent 70%); }
+
+  /* Card 2 — UX Case Study */
+  .bg-ux {
+    background: linear-gradient(135deg, #111318 0%, #1a1f2e 100%);
+  }
+  .bg-ux .flow {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Card 3 — AI UX */
+  .bg-ai {
+    background: linear-gradient(160deg, #0c0f1a 0%, #1c1f3a 100%);
+  }
+
+  /* Card 4 — UX v5 */
+  .bg-v5 {
+    background: linear-gradient(135deg, #0a1628 0%, #132243 100%);
+  }
+
+  .cs-mockup {
+    position: relative; z-index: 2;
+    width: 85%; margin: 0 auto;
+  }
+  .mock-window {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  }
+  .mock-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.04);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .mock-dot.r { background: #ff5f56; }
+  .mock-dot.y { background: #ffbd2e; }
+  .mock-dot.g { background: #27c93f; }
+  .mock-title-bar {
+    flex: 1; text-align: center;
+    font-size: 10px; color: rgba(255,255,255,.3);
+    font-family: 'DM Mono', monospace;
+  }
+  .mock-body { padding: 16px; }
+  .mock-row {
+    display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
+  }
+  .mock-label { font-size: 9px; color: rgba(255,255,255,.3); width: 60px; flex-shrink: 0; }
+  .mock-bar-fill {
+    height: 6px; border-radius: 3px; flex: 1;
+  }
+  .mock-val { font-size: 9px; color: rgba(255,255,255,.5); width: 30px; text-align: right; font-family: 'DM Mono', monospace; }
+  .mock-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .mock-chip {
+    padding: 3px 8px; border-radius: 4px;
+    font-size: 8px; font-weight: 600;
+    border: 1px solid rgba(255,255,255,.1);
+    color: rgba(255,255,255,.4);
+  }
+
+  /* AI panel mock */
+  .ai-panel {
+    width: 90%; margin: 0 auto; position: relative; z-index: 2;
+  }
+  .ap-container {
+    background: rgba(26,34,54,.9);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  }
+  .ap-header {
+    padding: 10px 14px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    background: rgba(0,0,0,.2);
+  }
+  .ap-logo-sm {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: white;
+  }
+  .ap-title { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.7); }
+  .ap-badge {
+    margin-left: auto; padding: 2px 7px; border-radius: 4px;
+    background: rgba(99,102,241,.2); border: 1px solid rgba(99,102,241,.3);
+    font-size: 8px; color: #a5b4fc; font-weight: 600;
+  }
+  .ap-msg { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .ap-msg-text { font-size: 9px; color: rgba(255,255,255,.45); line-height: 1.5; }
+  .ap-resp {
+    padding: 10px 14px;
+    background: rgba(99,102,241,.06);
+  }
+  .ap-resp-row { display: flex; gap: 8px; align-items: flex-start; }
+  .ap-avatar {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--violet));
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .ap-resp-text { font-size: 9px; color: rgba(255,255,255,.55); line-height: 1.6; }
+  .ap-actions { display: flex; gap: 6px; padding: 8px 14px; }
+  .ap-action-btn {
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    font-size: 8px; color: rgba(255,255,255,.4);
+  }
+
+  /* Card content */
+  .cs-body {
+    padding: 28px 32px 32px;
+    display: flex; flex-direction: column; flex: 1;
+  }
+  .cs-card.featured .cs-body { padding: 40px 44px; justify-content: center; }
+
+  .cs-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 10px; font-weight: 600; letter-spacing: .4px;
+    text-transform: uppercase; margin-bottom: 16px;
+    width: fit-content;
+  }
+  .cs-tag.indigo { background: #eef2ff; color: #4338ca; }
+  .cs-tag.teal   { background: #f0fafa; color: #0f766e; }
+  .cs-tag.violet { background: #f5f3ff; color: #6d28d9; }
+  .cs-tag.amber  { background: #fffbeb; color: #92400e; }
+
+  .cs-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 400; color: var(--ink);
+    line-height: 1.2; letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .cs-card.featured .cs-title { font-size: clamp(26px, 3vw, 36px); }
+  .cs-title em { font-style: italic; color: var(--accent); }
+
+  .cs-desc {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.75; flex: 1;
+  }
+  .cs-card.featured .cs-desc { font-size: 15px; max-width: 440px; }
+
+  .cs-meta {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 20px;
+  }
+  .cs-pill {
+    padding: 4px 10px; border-radius: 100px;
+    background: var(--paper);
+    border: 1px solid var(--border-m);
+    font-size: 11px; color: var(--muted); font-weight: 500;
+  }
+
+  .cs-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .cs-readtime { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .cs-readtime svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 1.5; }
+
+  .cs-cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--ink); color: #fff;
+    padding: 9px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    transition: all .2s;
+  }
+  .cs-cta:hover { background: var(--accent); transform: translateX(2px); }
+  .cs-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .2s; }
+  .cs-cta:hover svg { transform: translateX(3px); }
+
+  .cs-cta.outline {
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--border-m);
+  }
+  .cs-cta.outline:hover { background: var(--ink); color: #fff; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--ink);
+    padding: 60px 40px;
+  }
+  .stats-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  .stat-cell {
+    background: var(--ink);
+    padding: 40px 36px;
+    position: relative;
+    transition: background .2s;
+  }
+  .stat-cell:hover { background: var(--ink-2); }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 52px; font-weight: 300;
+    color: white; line-height: 1;
+    letter-spacing: -2px;
+  }
+  .stat-num em { font-style: normal; color: var(--accent-l); font-size: 36px; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+  .stat-desc { font-size: 13px; color: rgba(255,255,255,.3); margin-top: 6px; line-height: 1.5; }
+
+  /* ── ABOUT / CONTEXT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: start; margin-top: 64px;
+  }
+  .about-list { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .about-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; border-radius: var(--r);
+    background: var(--white); border: 1px solid var(--border);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .about-item:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(12,15,26,.06); }
+  .about-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .about-icon.indigo { background: var(--accent-w); }
+  .about-icon.teal   { background: var(--teal-w); }
+  .about-icon.amber  { background: var(--amber-w); }
+  .about-icon.rose   { background: var(--rose-w); }
+  .about-text-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .about-text-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .timeline { margin-top: 28px; position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border-m);
+  }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -24px; top: 4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--accent);
+  }
+  .tl-phase { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 4px; }
+  .tl-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 60px 40px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: rgba(255,255,255,.4); font-weight: 500;
+  }
+  .footer-brand strong { color: rgba(255,255,255,.7); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-link { font-size: 12px; color: rgba(255,255,255,.35); transition: color .15s; }
+  .footer-link:hover { color: rgba(255,255,255,.7); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,.2); }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: .4; } 50% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .cs-card { animation: fadeUp .5s ease both; }
+  .cs-card:nth-child(1) { animation-delay: .1s; }
+  .cs-card:nth-child(2) { animation-delay: .2s; }
+  .cs-card:nth-child(3) { animation-delay: .3s; }
+  .cs-card:nth-child(4) { animation-delay: .35s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .hero, .section, .studies-header, .cards-grid { padding-left: 20px; padding-right: 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .cs-card.featured { flex-direction: column; grid-column: span 1; }
+    .cs-card.featured .cs-visual { width: 100%; min-height: 240px; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-inner { flex-direction: column; gap: 16px; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="brand-dot">
+      <svg viewBox="0 0 14 14"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+    </div>
+    Gautam Vora - Case Study 
+  </a>
+  <div class="nav-links">
+    <a href="#case-studies" class="nav-link">Case Studies</a>
+    <a href="#context" class="nav-link">About</a>
+    <a href="#case-studies" class="nav-cta">View Work</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- <div class="hero-eyebrow">
+    <span class="eyebrow-pip"></span>
+    UX Design Portfolio · 2024–2025
+  </div> -->
+  <h1>Designing <em>confidence</em><br>into enterprise decisions</h1>
+  <p class="hero-sub">Four case studies documenting the design of CIOptimize — a resource intelligence platform that transforms how consulting firms allocate talent.</p>
+
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <div class="hs-num">4<span>×</span></div>
+      <div class="hs-label">Faster planning</div>
+    </div>
+    <div class="hero-div"></div>
+    <div class="hero-stat">
+      <div class="hs-num">68<span>%</span></div>
+      <div class="hs-label">Fewer conflicts</div>
+    </div>
+    <div class="hero-div"></div>
+    <div class="hero-stat">
+      <div class="hs-num">26</div>
+      <div class="hs-label">Day sprint</div>
+    </div>
+    <div class="hero-div"></div>
+    <div class="hero-stat">
+      <div class="hs-num">$2.3<span>T</span></div>
+      <div class="hs-label">Industry addressed</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <!-- Set 1 -->
+    <div class="marquee-item"><span class="marquee-pip"></span>Research &amp; Discovery</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Information Architecture</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>AI UX Patterns</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Design Systems</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Interaction Design</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Enterprise SaaS</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Progressive Disclosure</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Ambient Intelligence</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Decision Confidence</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Resource Management</div>
+    <!-- Set 2 (duplicate for seamless loop) -->
+    <div class="marquee-item"><span class="marquee-pip"></span>Research &amp; Discovery</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Information Architecture</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>AI UX Patterns</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Design Systems</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Interaction Design</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Enterprise SaaS</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Progressive Disclosure</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Ambient Intelligence</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Decision Confidence</div>
+    <div class="marquee-item"><span class="marquee-pip"></span>Resource Management</div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-cell">
+      <div class="stat-num">4<em>×</em></div>
+      <div class="stat-label">Faster Planning</div>
+      <div class="stat-desc">From hours of spreadsheet wrangling to minutes of confident allocation</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">68<em>%</em></div>
+      <div class="stat-label">Fewer Conflicts</div>
+      <div class="stat-desc">Overallocation incidents detected and resolved before they surface</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">26</div>
+      <div class="stat-label">Day Sprint</div>
+      <div class="stat-desc">Research through production-fidelity screens in a single intensive sprint</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">3<em>→1</em></div>
+      <div class="stat-label">IA Layers</div>
+      <div class="stat-desc">Three-layer progressive disclosure redesign unifying fragmented information</div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<div class="studies-header" id="case-studies">
+  <div class="sec-label">Case Studies</div>
+  <h2 class="sec-title">Four perspectives on<br><em>one design system</em></h2>
+  <p class="sec-body">Each document explores a distinct dimension of the CIOptimize platform — from high-level strategic framing to pixel-level interaction decisions.</p>
+</div>
+
+<div class="cards-grid">
+
+  <!-- CARD 1 — Portfolio (featured, full-width) -->
+  <article class="cs-card featured">
+    <div class="cs-visual">
+      <div class="cs-bg bg-portfolio">
+        <div class="grid-lines"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="cs-mockup" style="animation: float 4s ease-in-out infinite;">
+          <div class="mock-window">
+            <div class="mock-bar">
+              <div class="mock-dot r"></div>
+              <div class="mock-dot y"></div>
+              <div class="mock-dot g"></div>
+              <div class="mock-title-bar">CIOptimize — Resource Intelligence</div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-row">
+                <div class="mock-label" style="font-size:8px;color:rgba(255,255,255,.3);">Planning</div>
+                <div class="mock-bar-fill" style="background:linear-gradient(90deg,#6366f1,#818cf8);width:82%;"></div>
+                <div class="mock-val">4×</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-label" style="font-size:8px;color:rgba(255,255,255,.3);">Conflicts</div>
+                <div class="mock-bar-fill" style="background:linear-gradient(90deg,#0d9488,#2dd4bf);width:68%;"></div>
+                <div class="mock-val">−68%</div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-label" style="font-size:8px;color:rgba(255,255,255,.3);">Trust</div>
+                <div class="mock-bar-fill" style="background:linear-gradient(90deg,#d97706,#fbbf24);width:91%;"></div>
+                <div class="mock-val">91%</div>
+              </div>
+              <div class="mock-chip-row">
+                <div class="mock-chip" style="border-color:rgba(99,102,241,.3);color:#a5b4fc;">Research</div>
+                <div class="mock-chip" style="border-color:rgba(13,148,136,.3);color:#5eead4;">Strategy</div>
+                <div class="mock-chip" style="border-color:rgba(217,119,6,.3);color:#fcd34d;">AI UX</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-tag indigo">Portfolio · Interview Ready</div>
+      <h3 class="cs-title">I redesigned how a <em>$2.3T industry</em> allocates its most valuable asset</h3>
+      <p class="cs-desc">The comprehensive portfolio case study — interview-ready, outcome-focused, and built around the full story. From a data-display tool nobody trusted to a decision-confidence system managers rely on daily. Covers research methodology, the five key design choices, measured pilot outcomes, and honest retrospective reflections.</p>
+      <div class="cs-meta">
+        <span class="cs-pill">Sole Designer</span>
+        <span class="cs-pill">End-to-end</span>
+        <span class="cs-pill">Research → Delivery</span>
+        <span class="cs-pill">Measured Impact</span>
+        <span class="cs-pill">Retrospective</span>
+      </div>
+      <div class="cs-footer">
+        <div class="cs-readtime">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>
+          ~12 min read
+        </div>
+        <a href="CIOptimize-Portfolio-Interview-Ready.html" class="cs-cta">
+          Read Case Study
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 2 — UX Case Study (full detail) -->
+  <article class="cs-card">
+    <div class="cs-visual">
+      <div class="cs-bg bg-ux">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;">
+          <div style="width:90%;position:relative;z-index:2;animation:float 5s ease-in-out .5s infinite;">
+            <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4);">
+              <div style="padding:10px 14px;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:8px;">
+                <div style="font-size:9px;color:rgba(255,255,255,.5);font-family:'DM Mono',monospace;">Resource Allocation · Strategic View</div>
+              </div>
+              <div style="padding:14px;">
+                <div style="font-size:8px;color:rgba(255,255,255,.3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">Three Decision Altitudes</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:6px;height:6px;border-radius:50%;background:#6366f1;flex-shrink:0;"></div>
+                    <div style="font-size:8px;color:rgba(255,255,255,.5);">Strategic · Portfolio-level visibility</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:6px;height:6px;border-radius:50%;background:#0d9488;flex-shrink:0;"></div>
+                    <div style="font-size:8px;color:rgba(255,255,255,.5);">Tactical · Project-level planning</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:6px;height:6px;border-radius:50%;background:#d97706;flex-shrink:0;"></div>
+                    <div style="font-size:8px;color:rgba(255,255,255,.5);">Operational · Day-to-day execution</div>
+                  </div>
+                </div>
+                <div style="margin-top:12px;height:1px;background:rgba(255,255,255,.07);"></div>
+                <div style="margin-top:10px;display:flex;gap:6px;">
+                  <div style="flex:1;padding:6px;border-radius:5px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);">
+                    <div style="font-size:7px;color:#a5b4fc;font-weight:600;">26-day sprint</div>
+                    <div style="font-size:7px;color:rgba(255,255,255,.3);margin-top:2px;">Research to delivery</div>
+                  </div>
+                  <div style="flex:1;padding:6px;border-radius:5px;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.2);">
+                    <div style="font-size:7px;color:#5eead4;font-weight:600;">3-layer IA</div>
+                    <div style="font-size:7px;color:rgba(255,255,255,.3);margin-top:2px;">Progressive disclosure</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-tag teal">UX Case Study · Full Depth</div>
+      <h3 class="cs-title">Designing a <em>Decision-Confidence System</em> for Resource Intelligence</h3>
+      <p class="cs-desc">The comprehensive design narrative — research findings, IA architecture, four-stage allocation workflow, competitive landscape, and the critical trade-offs that shaped the final product.</p>
+      <div class="cs-meta">
+        <span class="cs-pill">User Research</span>
+        <span class="cs-pill">IA Design</span>
+        <span class="cs-pill">Workflow Mapping</span>
+        <span class="cs-pill">Trade-offs</span>
+      </div>
+      <div class="cs-footer">
+        <div class="cs-readtime">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>
+          ~18 min read
+        </div>
+        <a href="CIOptimize-UX-Case-Study.html" class="cs-cta">
+          Read Case Study
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 3 — AI UX -->
+  <article class="cs-card">
+    <div class="cs-visual">
+      <div class="cs-bg bg-ai">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;">
+          <div class="ai-panel" style="animation:float 4.5s ease-in-out 1s infinite;">
+            <div class="ap-container">
+              <div class="ap-header">
+                <div class="ap-logo-sm">CI</div>
+                <div class="ap-title">AI Assistant</div>
+                <div class="ap-badge">● Live</div>
+              </div>
+              <div class="ap-msg">
+                <div class="ap-msg-text">Find available senior developers for Project Atlas starting next sprint — no conflicts.</div>
+              </div>
+              <div class="ap-resp">
+                <div class="ap-resp-row">
+                  <div class="ap-avatar"></div>
+                  <div class="ap-resp-text">Found 3 available seniors with matching skills. Chen Wei (92% match) is free from Sprint 14. Recommend reviewing Patel's allocation first — 87% utilized this quarter.</div>
+                </div>
+              </div>
+              <div class="ap-actions">
+                <div class="ap-action-btn">Find Devs</div>
+                <div class="ap-action-btn">Utilization</div>
+                <div class="ap-action-btn">Conflicts</div>
+                <div class="ap-action-btn">Transfer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-tag violet">AI UX · Design System</div>
+      <h3 class="cs-title">The <em>AI Assistant</em> Design System — Panel Anatomy &amp; All Five Flows</h3>
+      <p class="cs-desc">Deep-dive into the conversational AI panel: its 440px fixed layout, 5-step quick-action flows, 2-tone visual language, and the design rationale behind every interaction pattern — with before/after comparisons.</p>
+      <div class="cs-meta">
+        <span class="cs-pill">AI/ML UX</span>
+        <span class="cs-pill">Interaction Patterns</span>
+        <span class="cs-pill">5 Flows</span>
+        <span class="cs-pill">Design Rationale</span>
+      </div>
+      <div class="cs-footer">
+        <div class="cs-readtime">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>
+          ~14 min read
+        </div>
+        <a href="CIOptimize-AI-UX-Case-Study_2.html" class="cs-cta">
+          Read Case Study
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 4 — UX v5 Extended -->
+  <article class="cs-card">
+    <div class="cs-visual">
+      <div class="cs-bg bg-v5">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;">
+          <div style="width:90%;position:relative;z-index:2;animation:float 5.5s ease-in-out .8s infinite;">
+            <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4);">
+              <div style="padding:10px 14px;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.07);">
+                <div style="font-size:9px;color:rgba(255,255,255,.5);font-family:'DM Mono',monospace;">Design Tenets · Extended Edition</div>
+              </div>
+              <div style="padding:14px;display:flex;flex-direction:column;gap:8px;">
+                <div style="padding:8px;border-radius:6px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.15);">
+                  <div style="font-size:8px;font-weight:600;color:#a5b4fc;margin-bottom:2px;">Restrained Density</div>
+                  <div style="font-size:7px;color:rgba(255,255,255,.35);line-height:1.5;">Show enough to decide. Hide enough to focus.</div>
+                </div>
+                <div style="padding:8px;border-radius:6px;background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.15);">
+                  <div style="font-size:8px;font-weight:600;color:#5eead4;margin-bottom:2px;">Ambient Intelligence</div>
+                  <div style="font-size:7px;color:rgba(255,255,255,.35);line-height:1.5;">AI surfaces insight, never hijacks the workflow.</div>
+                </div>
+                <div style="padding:8px;border-radius:6px;background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.15);">
+                  <div style="font-size:8px;font-weight:600;color:#fcd34d;margin-bottom:2px;">State Freshness</div>
+                  <div style="font-size:7px;color:rgba(255,255,255,.35);line-height:1.5;">Every surface shows its last-updated timestamp.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-tag amber">UX Case Study · Extended v5</div>
+      <h3 class="cs-title">Design <em>Tenets, Patterns,</em> and Ambient Intelligence</h3>
+      <p class="cs-desc">The expanded edition — goes deeper into the pattern library, pixel-level decisions, restrained density codification, ambient AI strategy, and the operating tenets that governed every design choice across the platform.</p>
+      <div class="cs-meta">
+        <span class="cs-pill">Pattern Library</span>
+        <span class="cs-pill">Design Tenets</span>
+        <span class="cs-pill">Pixel Decisions</span>
+        <span class="cs-pill">AI Strategy</span>
+      </div>
+      <div class="cs-footer">
+        <div class="cs-readtime">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>
+          ~22 min read
+        </div>
+        <a href="CIOptimize-UX-Case-Study_5.html" class="cs-cta">
+          Read Case Study
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- DIVIDER -->
+<hr class="divider">
+
+<!-- CONTEXT / ABOUT -->
+<div class="section" id="context">
+  <div class="sec-label">About the Work</div>
+  <h2 class="sec-title">One platform,<br><em>four lenses</em></h2>
+
+  <div class="about-grid">
+    <div>
+      <p class="sec-body">CIOptimize is a resource intelligence platform for consulting firms — a greenfield product I designed as sole UX lead, working alongside a PM, four engineers, and a data scientist.</p>
+      <p class="sec-body" style="margin-top:16px;">These case studies document the same product from different angles: strategic portfolio framing, deep UX methodology, AI interaction patterns, and extended design system thinking.</p>
+
+      <ul class="about-list">
+        <li class="about-item">
+          <div class="about-icon indigo">🎯</div>
+          <div>
+            <div class="about-text-title">Decision Confidence</div>
+            <div class="about-text-sub">Replaced "data available" with "action recommended" — every surface guides a next step</div>
+          </div>
+        </li>
+        <li class="about-item">
+          <div class="about-icon teal">🤖</div>
+          <div>
+            <div class="about-text-title">Ambient AI Strategy</div>
+            <div class="about-text-sub">AI that surfaces insight without hijacking workflow — woven into existing patterns, not bolted on</div>
+          </div>
+        </li>
+        <li class="about-item">
+          <div class="about-icon amber">📐</div>
+          <div>
+            <div class="about-text-title">Restrained Density</div>
+            <div class="about-text-sub">Show enough to decide, hide enough to focus — enterprise-grade density with consumer clarity</div>
+          </div>
+        </li>
+        <li class="about-item">
+          <div class="about-icon rose">⚡</div>
+          <div>
+            <div class="about-text-title">Impact Measured</div>
+            <div class="about-text-sub">4× faster planning, 68% fewer conflicts, 91% manager trust — validated across pilot teams</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="sec-label" style="margin-top:0;">Design Timeline</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Phase 01</div>
+          <div class="tl-title">Research &amp; Discovery</div>
+          <div class="tl-desc">Stakeholder interviews, contextual inquiry with resource managers, competitive audit across 8 tools. Identified the core tension: data richness vs decision clarity.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Phase 02</div>
+          <div class="tl-title">Architecture &amp; Strategy</div>
+          <div class="tl-desc">Three-altitude IA framework (Strategic / Tactical / Operational), four-stage allocation workflow mapping, progressive disclosure system design.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Phase 03</div>
+          <div class="tl-title">Design Sprint — 26 Days</div>
+          <div class="tl-desc">From problem framing to production-fidelity screens. Five key trade-offs documented. AI panel with all five quick-action flows designed and validated.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Phase 04</div>
+          <div class="tl-title">Pilot &amp; Measurement</div>
+          <div class="tl-desc">Deployed across three pilot teams. Outcomes measured quantitatively and validated through structured feedback sessions with all persona types.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color:var(--teal);"></div>
+          <div class="tl-phase" style="color:var(--teal);">Ongoing</div>
+          <div class="tl-title">Pattern Library &amp; Tenets</div>
+          <div class="tl-desc">Six design tenets codified for the team. Pattern library documented. Ambient intelligence strategy expanded for next product phase.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Gautam Vora</strong> &nbsp;·&nbsp; Case Studies
+    </div>
+    <div class="footer-links">
+      <a href="#case-studies" class="footer-link">Case Studies</a>
+      <a href="#context" class="footer-link">About</a>
+    </div>
+    <div class="footer-copy">Designed with intention. Built with precision.</div>
+  </div>
+</footer>
+
+<script>
+  // Animate stat cells on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stat-cell, .about-item, .tl-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = `opacity .5s ease ${i * 0.08}s, transform .5s ease ${i * 0.08}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

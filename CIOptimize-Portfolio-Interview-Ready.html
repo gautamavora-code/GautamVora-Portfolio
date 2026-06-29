@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIOptimize — Portfolio Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#0e1017;--paper:#fbfaf8;--slate:#404560;--muted:#7a7ea0;
+--accent:#4338ca;--accent-l:#818cf8;--accent-w:#eef2ff;
+--teal:#0f766e;--teal-l:#2dd4bf;--teal-w:#f0fdfa;
+--amber:#a16207;--amber-w:#fefce8;
+--rose:#be123c;--rose-w:#fff1f2;
+--violet:#7c3aed;
+--bdr:#e3e5ed;--srf:#ffffff;--raised:#f2f1ee;
+--hero:linear-gradient(160deg,#0b0c14 0%,#1a1744 42%,#2e2a6e 100%);
+--dark:linear-gradient(170deg,#0e1017 0%,#181a2d 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--paper);line-height:1.72;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:400;line-height:1.18}
+.container{max-width:1080px;margin:0 auto;padding:0 2rem}
+.narrow{max-width:680px}
+
+/* ─── Pro Header ─── */
+.pro-header{
+  padding:1.15rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--bdr);
+  background:var(--srf);
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(12px);
+}
+.pro-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink)}
+.pro-links{display:flex;gap:1.5rem}
+.pro-link{
+  font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  text-transform:uppercase;letter-spacing:0.15em;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.pro-link:hover{color:var(--accent)}
+.pro-link.active{color:var(--accent)}
+
+/* ─── Hero ─── */
+.hero{
+  background:var(--hero);color:white;
+  padding:5.5rem 2rem 4.5rem;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;top:-30%;right:-12%;width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.12) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  text-transform:uppercase;letter-spacing:.18em;
+  color:var(--accent-l);margin-bottom:1.5rem;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-stealth{
+  font-size:.52rem;color:rgba(255,255,255,.35);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  padding:.2rem .6rem;border-radius:100px;letter-spacing:.1em;margin-left:.5rem;
+}
+.hero h1{
+  font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.08;
+  margin-bottom:1.5rem;max-width:720px;font-weight:400;
+}
+.hero h1 em{font-style:italic;color:var(--accent-l)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.58);max-width:560px;line-height:1.72;margin-bottom:2.5rem}
+.hero-role-card{
+  display:inline-flex;align-items:center;gap:1.25rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:1.15rem 1.75rem;margin-bottom:2rem;
+}
+.hero-role-label{font-family:'JetBrains Mono',monospace;font-size:.52rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.3);margin-bottom:.2rem}
+.hero-role-val{font-size:.88rem;color:rgba(255,255,255,.82);font-weight:500}
+.hero-divider{width:1px;height:36px;background:rgba(255,255,255,.1)}
+
+/* ─── Stats Bar ─── */
+.stats-bar{
+  display:flex;border-bottom:1px solid var(--bdr);background:var(--srf);
+  overflow-x:auto;
+}
+.stat-item{
+  flex:1;min-width:140px;padding:1.25rem 1.5rem;
+  text-align:center;border-right:1px solid var(--bdr);
+}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:'Playfair Display',serif;font-size:1.75rem;line-height:1}
+.stat-lbl{font-size:.72rem;color:var(--muted);margin-top:.3rem}
+.sv-accent{color:var(--accent)}
+.sv-teal{color:var(--teal)}
+.sv-amber{color:var(--amber)}
+.sv-rose{color:var(--rose)}
+.sv-violet{color:var(--violet)}
+
+/* ─── Sections ─── */
+section{padding:4.5rem 2rem}
+section.alt{background:var(--srf)}
+section.dark{background:var(--dark);color:white}
+section.dark .sl{color:var(--accent-l)}
+section.dark .sl::before{background:var(--accent-l)}
+section.dark .st{color:white}
+section.dark .sb{color:rgba(255,255,255,.55)}
+section.dark .sb strong{color:rgba(255,255,255,.85)}
+
+.sl{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  text-transform:uppercase;letter-spacing:.22em;
+  color:var(--accent);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.sl::before{content:'';width:24px;height:1px;background:var(--accent)}
+.st{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:1.15rem;color:var(--ink);font-weight:400}
+.sb{font-size:1rem;color:var(--slate);max-width:600px}
+.sb p+p{margin-top:.9rem}
+.sb strong{color:var(--ink);font-weight:600}
+
+/* ─── Talking Point Callouts ─── */
+.tp{
+  margin-top:1.5rem;padding:1.15rem 1.35rem;
+  border-radius:10px;border-left:3px solid var(--accent);
+  background:var(--accent-w);
+  font-size:.82rem;color:var(--accent);line-height:1.55;
+}
+.tp-label{
+  font-family:'JetBrains Mono',monospace;font-size:.5rem;
+  text-transform:uppercase;letter-spacing:.15em;
+  margin-bottom:.35rem;opacity:.7;
+}
+.tp.tp-teal{border-color:var(--teal);background:var(--teal-w);color:var(--teal)}
+.tp.tp-amber{border-color:var(--amber);background:var(--amber-w);color:var(--amber)}
+.tp.tp-rose{border-color:var(--rose);background:var(--rose-w);color:var(--rose)}
+
+/* ─── My Role Grid ─── */
+.role-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;margin-top:2rem;
+}
+.role-card{
+  padding:1.35rem;border-radius:10px;
+  background:var(--srf);border:1px solid var(--bdr);
+}
+.role-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.5rem;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--accent);margin-bottom:.5rem;
+}
+.role-card h4{font-size:.95rem;margin-bottom:.35rem}
+.role-card p{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+/* ─── Decision Cards (compact) ─── */
+.dec-grid{display:flex;flex-direction:column;gap:1.5rem;margin-top:2.5rem}
+.dec{
+  background:var(--srf);border:1px solid var(--bdr);
+  border-radius:12px;overflow:hidden;
+}
+.dec-top{
+  padding:1.5rem 1.75rem;border-bottom:1px solid var(--bdr);
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.dec-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--bdr);flex-shrink:0;min-width:36px;line-height:1}
+.dec-q{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);line-height:1.35}
+.dec-body{padding:1.5rem 1.75rem}
+.dec-chosen{
+  padding:1.1rem;border-radius:8px;
+  background:#f0fdf9;border:1px solid #bbf7d0;
+  margin-bottom:1rem;
+}
+.dec-chosen-title{font-weight:600;font-size:.88rem;color:var(--teal);margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+.dec-chosen-title::before{content:'\2713';font-size:.65rem;width:16px;height:16px;background:var(--teal);color:white;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.dec-rationale{font-size:.82rem;color:var(--slate);line-height:1.6}
+.dec-rationale strong{color:var(--ink)}
+.dec-alts{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;
+}
+.dec-alt{
+  font-size:.68rem;color:var(--muted);
+  padding:.3rem .6rem;border-radius:5px;
+  background:var(--raised);
+  display:flex;align-items:center;gap:.3rem;
+}
+.dec-alt-x{color:var(--rose);font-weight:700;font-size:.6rem}
+.dec-foot{
+  padding:.85rem 1.75rem;border-top:1px solid var(--bdr);
+  background:var(--raised);font-size:.72rem;color:var(--slate);
+}
+.dec-foot strong{color:var(--ink)}
+
+/* ─── Screen Mockups ─── */
+.screen-stack{display:flex;flex-direction:column;gap:3rem;margin-top:2.5rem}
+.scr-block{}
+.scr-meta{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem}
+.scr-num{
+  font-family:'JetBrains Mono',monospace;font-size:.5rem;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:white;background:var(--accent);padding:.2rem .5rem;border-radius:4px;
+}
+.scr-name{font-family:'Playfair Display',serif;font-size:1.1rem}
+.scr-desc{font-size:.85rem;color:var(--muted);line-height:1.55;margin-bottom:1rem;max-width:580px}
+.scr-frame{
+  background:#1a1c2e;border-radius:10px;overflow:hidden;
+  box-shadow:0 6px 32px rgba(0,0,0,.15),0 2px 6px rgba(0,0,0,.06);
+}
+.scr-chrome{display:flex;align-items:center;gap:5px;padding:9px 12px;background:#131420}
+.scr-dot{width:9px;height:9px;border-radius:50%}
+.sd-r{background:#ff5f57}.sd-y{background:#febc2e}.sd-g{background:#28c840}
+.scr-url{
+  font-family:'JetBrains Mono',monospace;font-size:.52rem;
+  color:rgba(255,255,255,.3);background:rgba(255,255,255,.05);
+  padding:3px 9px;border-radius:4px;margin-left:7px;
+}
+.scr-body{background:#f8f9fc;display:flex;min-height:340px}
+.scr-annos{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.scr-anno{display:flex;align-items:flex-start;gap:.4rem;font-size:.75rem;color:var(--slate);line-height:1.45;flex:1;min-width:180px}
+.anno-dot{
+  font-family:'JetBrains Mono',monospace;font-size:.48rem;font-weight:600;
+  width:16px;height:16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;color:white;
+}
+.ad-1{background:var(--accent)}.ad-2{background:var(--teal)}.ad-3{background:var(--rose)}.ad-4{background:var(--amber)}
+
+/* ─── App chrome (reused from prior) ─── */
+.app-sb{width:48px;background:#1e1f35;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:3px;flex-shrink:0}
+.sb-i{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:rgba(255,255,255,.3);cursor:default}
+.sb-i.on{background:rgba(99,102,241,.25);color:#818cf8}
+.sb-logo{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#4338ca);margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:white;font-weight:700}
+.app-ln{width:170px;background:#f0f0f5;border-right:1px solid #e0e1ea;padding:12px 0;flex-shrink:0}
+.ln-sl{font-family:'JetBrains Mono',monospace;font-size:.42rem;text-transform:uppercase;letter-spacing:.12em;color:#9194b0;padding:6px 14px 3px;margin-top:4px}
+.ln-i{display:flex;align-items:center;gap:6px;padding:5px 14px;font-size:.64rem;color:#5a5d7a;border-left:2px solid transparent}
+.ln-i.on{background:rgba(67,56,202,.06);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+.ln-ic{width:14px;text-align:center;font-size:.58rem;flex-shrink:0}
+.app-m{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.app-tb{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #e4e5ed;background:white;flex-shrink:0}
+.app-tb-t{font-family:'Playfair Display',serif;font-size:.92rem;color:var(--ink)}
+.app-tb-a{display:flex;gap:5px}
+.btn-s{font-family:'DM Sans',sans-serif;font-size:.56rem;padding:4px 9px;border-radius:5px;border:1px solid #d4d6e0;background:white;color:#5a5d7a;font-weight:500;cursor:default}
+.btn-p{background:var(--accent);color:white;border-color:var(--accent)}
+.app-fl{display:flex;align-items:center;gap:6px;padding:6px 16px;border-bottom:1px solid #ecedf3;background:#fafbfe;flex-shrink:0;flex-wrap:wrap}
+.fl-c{font-family:'JetBrains Mono',monospace;font-size:.45rem;padding:2px 7px;border-radius:3px;background:white;border:1px solid #d8dae4;color:#6b6e8a;display:flex;align-items:center;gap:3px}
+.fl-v{color:var(--accent);font-weight:500}
+
+/* ─── Grid cells ─── */
+.mg{display:grid;gap:0;font-family:'JetBrains Mono',monospace;font-size:.55rem}
+.mc{padding:6px 5px;text-align:center;border-bottom:1px solid #ecedf3;border-right:1px solid #ecedf3;min-width:42px}
+.mh{background:#f5f6fa;font-weight:600;color:#7a7d96;font-size:.44rem;text-transform:uppercase;letter-spacing:.05em;padding:7px 5px}
+.mh-c{background:#eef0ff;color:var(--accent)}
+.mr{text-align:left;padding-left:10px;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--ink);font-size:.62rem;min-width:120px;background:white;display:flex;align-items:center;gap:5px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0}
+.av-s{width:18px;height:18px;font-size:.36rem}
+.mr-r{font-size:.42rem;color:#9b9ebb;font-weight:400;display:block;margin-top:1px}
+.c0{background:#f8f9fc;color:#c5c7d6}
+.c1{background:#eff4ff;color:#6b8bdf}
+.c2{background:#dce6fd;color:#4a6fd4;font-weight:500}
+.c3{background:#c0d2fb;color:#3458c0;font-weight:500}
+.c4{background:#9bb8f7;color:#1e3a8f;font-weight:600}
+.c5{background:#7da2f4;color:white;font-weight:700}
+.co{background:#fde2e4;color:#c81e3b;font-weight:700}
+.co-p{animation:op 2s ease-in-out infinite}
+@keyframes op{0%,100%{box-shadow:inset 0 0 0 0 transparent}50%{box-shadow:inset 0 0 0 1px #f8a0ad}}
+
+/* ─── AI Panel ─── */
+.aip{width:250px;background:white;border-left:1px solid #e4e5ed;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden}
+.aip-h{padding:10px 12px;border-bottom:1px solid #ecedf3;display:flex;align-items:center;justify-content:space-between}
+.aip-badge{display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:.48rem;color:var(--accent);background:var(--accent-w);padding:2px 7px;border-radius:100px;font-weight:500}
+.aip-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+.aip-fresh{font-family:'JetBrains Mono',monospace;font-size:.42rem;color:#b0b3cc}
+.aip-sc{display:flex;gap:5px;padding:10px 12px;border-bottom:1px solid #ecedf3}
+.asc{flex:1;text-align:center;padding:7px 3px;border-radius:7px}
+.asc-v{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1}
+.asc-l{font-family:'JetBrains Mono',monospace;font-size:.38rem;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.asc-t{font-size:.4rem;margin-top:1px;font-weight:600}
+.asc-g{background:#f0fdf9}.asc-g .asc-v,.asc-g .asc-l,.asc-g .asc-t{color:var(--teal)}
+.asc-w{background:#fffbeb}.asc-w .asc-v,.asc-w .asc-l,.asc-w .asc-t{color:var(--amber)}
+.asc-r{background:#fff1f2}.asc-r .asc-v,.asc-r .asc-l,.asc-r .asc-t{color:var(--rose)}
+.aip-b{padding:12px;flex:1;overflow:auto}
+.ai-txt{font-size:.65rem;color:var(--slate);line-height:1.55;margin-bottom:8px}
+.ai-txt strong{color:var(--ink)}
+.ai-rec{padding:6px 8px;border-radius:6px;background:#f0fdf9;border:1px solid #bbf7d0;font-size:.58rem;color:var(--teal);line-height:1.4;margin-bottom:5px;display:flex;gap:5px}
+.ai-alert{padding:6px 8px;border-radius:6px;background:#fff1f2;border:1px solid #fecdd3;font-size:.58rem;color:var(--rose);line-height:1.4;margin-bottom:5px;display:flex;gap:5px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.ai-ch{font-family:'JetBrains Mono',monospace;font-size:.42rem;padding:2px 6px;border-radius:3px;background:#f0f0f5;color:#7a7d96}
+
+/* ─── Component Decision (compact) ─── */
+.cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:2rem}
+.cd{background:var(--srf);border:1px solid var(--bdr);border-radius:12px;overflow:hidden}
+.cd-vis{background:var(--raised);border-bottom:1px solid var(--bdr);padding:1.25rem;display:flex;align-items:center;justify-content:center;min-height:90px}
+.cd-bod{padding:1.25rem}
+.cd-tag{font-family:'JetBrains Mono',monospace;font-size:.45rem;text-transform:uppercase;letter-spacing:.1em;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:.5rem}
+.cdt-g{background:var(--accent-w);color:var(--accent)}
+.cdt-a{background:var(--amber-w);color:var(--amber)}
+.cdt-n{background:#f0f0f5;color:#6b6e8a}
+.cdt-t{background:var(--teal-w);color:var(--teal)}
+.cd-t{font-family:'Playfair Display',serif;font-size:.95rem;margin-bottom:.35rem}
+.cd-r{font-size:.78rem;color:var(--slate);line-height:1.55}
+.cd-r strong{color:var(--ink)}
+.cd-sp{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.cd-s{font-family:'JetBrains Mono',monospace;font-size:.45rem;padding:2px 5px;border-radius:3px;background:var(--raised);color:var(--muted);border:1px solid var(--bdr)}
+
+/* ─── Outcomes Grid ─── */
+.out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.15rem;margin-top:2rem}
+.out-card{background:var(--srf);border:1px solid var(--bdr);border-radius:10px;padding:1.5rem}
+.out-icon{font-size:1.2rem;margin-bottom:.7rem}
+.out-card h4{font-size:.95rem;margin-bottom:.35rem}
+.out-card p{font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* ─── Reflections ─── */
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2rem}
+.ref{border-radius:12px;padding:1.5rem}
+.ref.wins{background:var(--teal-w);border:1px solid #99f6e4}
+.ref.grow{background:var(--amber-w);border:1px solid #fde68a}
+.ref-label{font-family:'JetBrains Mono',monospace;font-size:.52rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem}
+.ref.wins .ref-label{color:var(--teal)}
+.ref.grow .ref-label{color:var(--amber)}
+.ref-item{font-size:.8rem;color:var(--slate);line-height:1.55;padding:.4rem 0;border-bottom:1px solid rgba(0,0,0,.05);padding-left:1.1rem;position:relative}
+.ref-item:last-child{border-bottom:none}
+.ref.wins .ref-item::before{content:'\2713';position:absolute;left:0;color:var(--teal);font-weight:bold}
+.ref.grow .ref-item::before{content:'\25B6';position:absolute;left:0;font-size:.5rem;top:.55rem;color:var(--amber)}
+
+/* ─── Interview CTA ─── */
+.cta-block{
+  text-align:center;padding:4rem 2rem;
+  background:var(--hero);color:white;
+}
+.cta-block h2{font-size:1.8rem;margin-bottom:.75rem;font-weight:400;color:white}
+.cta-sub{font-size:.95rem;color:rgba(255,255,255,.5);max-width:480px;margin:0 auto 1.5rem}
+.cta-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.cta-btn{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;
+  text-transform:uppercase;letter-spacing:.12em;
+  padding:.7rem 1.5rem;border-radius:8px;
+  text-decoration:none;transition:all .2s;
+}
+.cta-primary{background:var(--accent-l);color:#0e1017}
+.cta-secondary{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.12)}
+
+/* ─── Footer ─── */
+.foot{padding:2rem;text-align:center;border-top:1px solid var(--bdr)}
+.foot p{font-size:.7rem;color:var(--muted)}
+
+/* ─── Responsive ─── */
+@media(max-width:768px){
+  .scr-body{flex-direction:column}
+  .app-sb{display:none}
+  .app-ln{display:none}
+  .aip{width:100%;border-left:none;border-top:1px solid #e4e5ed}
+  .ref-grid{grid-template-columns:1fr}
+  .cd-grid{grid-template-columns:1fr}
+  .hero-role-card{flex-wrap:wrap;gap:.75rem}
+  .hero-divider{display:none}
+  section{padding:3rem 1.25rem}
+}
+
+/* ─── Fade ─── */
+.fu{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.fu.v{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ═══ PRO HEADER ═══ -->
+<header class="pro-header">
+  <div class="pro-name">Your Name — Product Designer</div>
+  <nav class="pro-links">
+    <a href="#" class="pro-link active">Case Study</a>
+    <a href="#" class="pro-link">Portfolio</a>
+    <a href="#" class="pro-link">Resume</a>
+    <a href="#" class="pro-link">Contact</a>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      Portfolio Case Study
+      <span class="hero-stealth"><span class="hero-badge-dot"></span> Stealth Mode</span>
+    </div>
+    <h1>I redesigned how a $2.3T industry allocates its <em>most valuable asset</em></h1>
+    <p class="hero-sub">As UX Lead for CIOptimize, I transformed a data-display tool into a decision-confidence system — embedding AI intelligence directly into the workflows where resource managers make staffing decisions.</p>
+
+    <div class="hero-role-card">
+      <div><div class="hero-role-label">My Role</div><div class="hero-role-val">Product Design &amp; UX Lead</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-role-label">Duration</div><div class="hero-role-val">2024 &ndash; Present</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-role-label">Team</div><div class="hero-role-val">PM, Eng, Data Science</div></div>
+      <div class="hero-divider"></div>
+      <div><div class="hero-role-label">Domain</div><div class="hero-role-val">Enterprise SaaS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-val sv-accent">4&times;</div><div class="stat-lbl">Faster planning</div></div>
+  <div class="stat-item"><div class="stat-val sv-teal">68%</div><div class="stat-lbl">Fewer conflicts</div></div>
+  <div class="stat-item"><div class="stat-val sv-amber">26 Days</div><div class="stat-lbl">Design sprint</div></div>
+  <div class="stat-item"><div class="stat-val sv-rose">3-Layer</div><div class="stat-lbl">IA redesign</div></div>
+  <div class="stat-item"><div class="stat-val sv-violet">AI</div><div class="stat-lbl">Ambient intelligence</div></div>
+</div>
+
+<!-- ═══ THE STORY ═══ -->
+<section class="fu">
+  <div class="container">
+    <div class="sl">The Story</div>
+    <h2 class="st">What I walked into — and what I shipped</h2>
+    <div class="sb">
+      <p>When I joined CIOptimize, the product was a functional but uninspired allocation table — it stored data but never <strong>helped anyone make a decision</strong>. Resource managers at consulting firms were still toggling between 4&ndash;6 spreadsheets, spending 70% of their time just <em>finding</em> conflicts rather than resolving them.</p>
+      <p>My mandate was to reimagine the platform from the ground up. Not a visual refresh — a <strong>fundamental rethinking</strong> of how AI, interaction design, and information architecture could work together to turn spreadsheet chaos into confident, data-driven decisions.</p>
+      <p>Over a 26-day intensive sprint, I led the design from discovery through high-fidelity prototyping to engineering handoff — shipping a three-layer IA, an ambient AI strategy, and a heat-map allocation grid that became the product&rsquo;s visual identity.</p>
+    </div>
+    <div class="tp">
+      <div class="tp-label">Interview Talking Point</div>
+      <strong>The reframe that changed everything:</strong> I shifted the product vision from &ldquo;resource scheduling tool&rdquo; to &ldquo;decision-confidence system.&rdquo; That single reframe cascaded into every design decision — if the goal is confidence, then every view must answer &ldquo;what should I do next?&rdquo; not just &ldquo;here is data.&rdquo;
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MY ROLE ═══ -->
+<section class="alt fu">
+  <div class="container">
+    <div class="sl">What I Owned</div>
+    <h2 class="st">My specific contributions</h2>
+    <div class="sb">
+      <p>I was the <strong>sole designer</strong> on a cross-functional team of PM, 4 engineers, and a data scientist. Here&rsquo;s what I personally led, created, and delivered.</p>
+    </div>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-tag">Research</div>
+        <h4>12 stakeholder interviews</h4>
+        <p>I planned and conducted discovery interviews across three persona types, ran contextual inquiry sessions, and synthesized 47 pain points into 8 opportunity areas.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-tag">Strategy</div>
+        <h4>3-layer IA architecture</h4>
+        <p>I designed the progressive disclosure information architecture — the most consequential decision in the product. Each layer serves a different decision altitude.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-tag">AI UX</div>
+        <h4>Ambient intelligence strategy</h4>
+        <p>I defined how AI surfaces in the product — inline within existing views, not behind a chatbot. Designed the five-state freshness machine for trust transparency.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-tag">Interaction</div>
+        <h4>23 documented patterns</h4>
+        <p>I designed and prototyped every interaction pattern — heat-map grid, split-panel wizard, score chips, filter system, change log — as pixel-precise HTML prototypes.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-tag">Visual</div>
+        <h4>Design system from scratch</h4>
+        <p>I built the entire visual language — semantic color system, typography hierarchy, component specs — iteratively through prototyping rather than upfront abstraction.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-tag">Process</div>
+        <h4>Prototype-to-production workflow</h4>
+        <p>I established the HTML-first design methodology, screenshot-driven feedback loops, and engineering handoff process that accelerates feature delivery by ~40%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY THIS PRODUCT ═══ -->
+<section class="dark fu">
+  <div class="container">
+    <div class="sl">Why This Product Exists</div>
+    <h2 class="st">The $2.3T problem I set out to solve</h2>
+    <div class="sb">
+      <p>Professional services firms make their most important decisions — who works on what — using <strong>spreadsheets and gut instinct</strong>. I studied why every previous tool had failed: PSA platforms were built for billing, not decisions. PM tools had no concept of FTE intensity. BI platforms were disconnected from where decisions happen. Each solved one piece while ignoring the system.</p>
+      <p>CIOptimize was my opportunity to design the system — where <strong>planning, intelligence, and action live in a single surface</strong>. And the emergence of practical AI made the vision achievable for the first time.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem;text-align:center;">
+      <div style="padding:1.25rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--accent-l);line-height:1;">15&ndash;20%</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.38);margin-top:.3rem;">Revenue lost to misallocation</div>
+      </div>
+      <div style="padding:1.25rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--teal-l);line-height:1;">8&ndash;12 hrs</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.38);margin-top:.3rem;">Weekly manager time on logistics</div>
+      </div>
+      <div style="padding:1.25rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:#f59e0b;line-height:1;">3&ndash;5 day</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.38);margin-top:.3rem;">Average data staleness</div>
+      </div>
+      <div style="padding:1.25rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:rgba(248,113,113,.9);line-height:1;">70%</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.38);margin-top:.3rem;">Time detecting, not resolving conflicts</div>
+      </div>
+    </div>
+    <div class="tp tp-amber" style="margin-top:2rem;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.65);">
+      <div class="tp-label" style="color:rgba(255,255,255,.35);">Interview Talking Point</div>
+      <strong style="color:rgba(255,255,255,.85);">Why I chose this problem:</strong> Resource allocation sits at the intersection of enterprise complexity, data-dense UI, and emerging AI — exactly the design space where I do my best work. The gap between what exists and what&rsquo;s possible was enormous.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MY RESEARCH ═══ -->
+<section class="fu">
+  <div class="container">
+    <div class="sl">My Research</div>
+    <h2 class="st">What I discovered that shaped everything</h2>
+    <div class="sb">
+      <p>I combined <strong>12 stakeholder interviews</strong>, contextual inquiry (watching managers plan allocations live), workflow mapping, and data audits. Five findings drove every downstream design decision.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:2rem;">
+      <div style="padding:1.15rem;border-radius:8px;border-left:3px solid var(--accent);background:var(--accent-w);">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--accent);line-height:1;">70%</div>
+        <div style="font-size:.75rem;color:var(--slate);line-height:1.45;margin-top:.3rem;">of manager time on <strong>finding</strong> conflicts, not resolving them</div>
+      </div>
+      <div style="padding:1.15rem;border-radius:8px;border-left:3px solid var(--teal);background:var(--teal-w);">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--teal);line-height:1;">4&ndash;7</div>
+        <div style="font-size:.75rem;color:var(--slate);line-height:1.45;margin-top:.3rem;">communication touchpoints per single allocation change</div>
+      </div>
+      <div style="padding:1.15rem;border-radius:8px;border-left:3px solid var(--amber);background:var(--amber-w);">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--amber);line-height:1;">Zero</div>
+        <div style="font-size:.75rem;color:var(--slate);line-height:1.45;margin-top:.3rem;">tools showing <strong>impact</strong> of a change before committing it</div>
+      </div>
+      <div style="padding:1.15rem;border-radius:8px;border-left:3px solid var(--rose);background:var(--rose-w);">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--rose);line-height:1;">&ldquo;Scan&rdquo;</div>
+        <div style="font-size:.75rem;color:var(--slate);line-height:1.45;margin-top:.3rem;">Managers <strong>scan for anomalies</strong>, never read cell-by-cell &mdash; shaped heat-map decision</div>
+      </div>
+    </div>
+    <div class="tp tp-teal" style="margin-top:1.5rem;">
+      <div class="tp-label">Interview Talking Point</div>
+      <strong>The insight that changed the product direction:</strong> Observing managers in their spreadsheets, I noticed they never stopped to consult separate tools. They scan, not read. This behavioral insight killed the chatbot AI approach and led directly to ambient intelligence + heat-map encoding.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KEY DESIGN DECISIONS ═══ -->
+<section class="alt fu">
+  <div class="container">
+    <div class="sl">My Design Decisions</div>
+    <h2 class="st">The five choices that defined the product</h2>
+    <div class="sb">
+      <p>Every product is shaped by the decisions that weren&rsquo;t obvious. These are the pivotal choices I made — what I explored, what I rejected, and why.</p>
+    </div>
+
+    <div class="dec-grid">
+
+      <div class="dec">
+        <div class="dec-top"><div class="dec-num">01</div><div class="dec-q">How should AI surface — chatbot, dashboard, or something else?</div></div>
+        <div class="dec-body">
+          <div class="dec-chosen">
+            <div class="dec-chosen-title">Ambient Intelligence — AI inline within existing views</div>
+            <div class="dec-rationale">I embedded AI summaries, scores, and recommendations <strong>directly inside</strong> the views where decisions happen. No chatbot, no separate tab. The AI panel sits alongside the allocation grid with freshness indicators. <strong>Key research insight:</strong> managers never stopped their spreadsheet work to consult separate tools — any mode switch would be ignored.</div>
+          </div>
+          <div class="dec-alts">
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Chat sidebar — requires context-switch</span>
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> AI analytics tab — siloes intelligence from decisions</span>
+            <span class="dec-alt" style="border-color:var(--amber);"><span style="color:var(--amber);">&bull;</span> Push alerts — adopted for critical warnings only</span>
+          </div>
+        </div>
+        <div class="dec-foot"><strong>Impact:</strong> Every view now has an AI state machine (fresh/stale/never/computing/refreshed) rather than a centralized AI feature.</div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-top"><div class="dec-num">02</div><div class="dec-q">Table, Gantt, Kanban, or something hybrid for allocation data?</div></div>
+        <div class="dec-body">
+          <div class="dec-chosen">
+            <div class="dec-chosen-title">Heat-Map Grid — table + semantic color encoding per cell</div>
+            <div class="dec-rationale">Each cell encodes FTE as <strong>both number and color intensity</strong> — white (0) through blue gradients to red (overallocated). Gives managers the precision of a table with the scannability of a heat map. I calibrated to <strong>5 semantic levels + 1 red warning</strong> after testing 3, 7, and 9 gradient steps.</div>
+          </div>
+          <div class="dec-alts">
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Gantt — obscures FTE intensity (a bar doesn&rsquo;t show 0.3 vs 1.2)</span>
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Kanban — breaks at 50 resources &times; 12 weeks</span>
+          </div>
+        </div>
+        <div class="dec-foot"><strong>Impact:</strong> Heat-map color semantics became the platform&rsquo;s visual identity — reused across every data surface.</div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-top"><div class="dec-num">03</div><div class="dec-q">How to handle the Clone Project&rsquo;s dual-context complexity?</div></div>
+        <div class="dec-body">
+          <div class="dec-chosen">
+            <div class="dec-chosen-title">Split-Panel Wizard — source + impact side by side</div>
+            <div class="dec-rationale">The core tension: &ldquo;what I want to copy&rdquo; vs &ldquo;what happens when I do.&rdquo; I designed a full-screen overlay with <strong>two synchronized panels</strong> and inline per-resource overallocation warnings — not generic error banners. Managers resolve conflicts one at a time without losing place.</div>
+          </div>
+          <div class="dec-alts">
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Modal — can&rsquo;t hold this complexity</span>
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Linear wizard — splits context that must be simultaneous</span>
+          </div>
+        </div>
+        <div class="dec-foot"><strong>Impact:</strong> Split-panel became the platform pattern for all dual-context actions (Move Resource, Bulk Reallocation).</div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-top"><div class="dec-num">04</div><div class="dec-q">How should the IA serve three decision altitudes in one app?</div></div>
+        <div class="dec-body">
+          <div class="dec-chosen">
+            <div class="dec-chosen-title">Three-Layer Progressive Disclosure with Role-Based Defaults</div>
+            <div class="dec-rationale"><strong>Single app, three nested layers:</strong> Strategic (portfolio scores), Operational (team allocations), Individual (my schedule). Each answers a different question. Smart defaults: execs land on L1, managers on L2, ICs on L3 — but everyone navigates freely. The IA mirrors the natural decision sequence.</div>
+          </div>
+          <div class="dec-alts">
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Three separate apps — users cross altitudes constantly</span>
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Flat nav — overwhelms with irrelevant options per role</span>
+          </div>
+        </div>
+        <div class="dec-foot"><strong>Impact:</strong> Organized the entire navigation, URL structure, API, and permissions — the single most consequential decision.</div>
+      </div>
+
+      <div class="dec">
+        <div class="dec-top"><div class="dec-num">05</div><div class="dec-q">How should AI scores communicate confidence without false precision?</div></div>
+        <div class="dec-body">
+          <div class="dec-chosen">
+            <div class="dec-chosen-title">Integers (0–100) + Color Bands + Trend + Freshness Timestamp</div>
+            <div class="dec-rationale">Whole numbers for comparison (72 vs 58 is meaningful) without decimal noise. Semantic colors: teal/amber/rose. <strong>Critical addition — trend context:</strong> a 72 that was 65 last week reads differently than a 72 that was 85. Every score shows when it was computed so users calibrate trust.</div>
+          </div>
+          <div class="dec-alts">
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Decimals (87.3) — false precision erodes trust</span>
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Traffic light — too coarse to prioritize</span>
+            <span class="dec-alt"><span class="dec-alt-x">&times;</span> Letter grades — cultural baggage distorts interpretation</span>
+          </div>
+        </div>
+        <div class="dec-foot"><strong>Impact:</strong> Score rendering became a reusable component across resource cards, project headers, team panels, and email digest.</div>
+      </div>
+
+    </div>
+
+    <div class="tp" style="margin-top:2rem;">
+      <div class="tp-label">Interview Talking Point</div>
+      <strong>My decision-making framework:</strong> For every major choice, I mapped 3&ndash;4 alternatives, tested each against the research findings, and evaluated downstream implications before committing. I document rejected options because understanding <em>why not</em> is as important as understanding <em>why</em>.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE UI I DESIGNED ═══ -->
+<section class="dark fu">
+  <div class="container">
+    <div class="sl">The UI I Designed</div>
+    <h2 class="st">Production-fidelity screens</h2>
+    <div class="sb">
+      <p>While the product is in stealth, these screens illustrate my design system in context. Data is fictional; layout, density, and patterns are accurate to what shipped.</p>
+    </div>
+
+    <div class="screen-stack">
+
+      <!-- SCREEN 1: ALLOCATION GRID + AI -->
+      <div class="scr-block">
+        <div class="scr-meta"><span class="scr-num">Screen 01</span><span class="scr-name" style="color:white;">Team Allocation Grid + AI Panel</span></div>
+        <div class="scr-desc" style="color:rgba(255,255,255,.5);">The flagship view — 80% of manager time lives here. Heat-map cells, inline editing, and ambient AI intelligence in a single surface.</div>
+
+        <div class="scr-frame">
+          <div class="scr-chrome"><div class="scr-dot sd-r"></div><div class="scr-dot sd-y"></div><div class="scr-dot sd-g"></div><span class="scr-url">app.cioptimize.com/teams/alpha/allocations</span></div>
+          <div class="scr-body">
+            <div class="app-sb">
+              <div class="sb-logo">CI</div>
+              <div class="sb-i">&#x25A3;</div><div class="sb-i on">&#x2630;</div><div class="sb-i">&#x2B21;</div><div class="sb-i">&#x2261;</div><div class="sb-i">&#x2699;</div>
+              <div style="flex:1"></div><div class="sb-i">?</div>
+            </div>
+            <div class="app-ln">
+              <div class="ln-sl">Layer 2 &middot; Operational</div>
+              <div class="ln-i on"><span class="ln-ic">&#x2630;</span> Team Allocations</div>
+              <div class="ln-i"><span class="ln-ic">&#x2587;</span> Capacity Heatmap</div>
+              <div class="ln-i"><span class="ln-ic">&#x21BB;</span> Change Log</div>
+              <div class="ln-i"><span class="ln-ic">&#x2398;</span> Clone Wizard</div>
+              <div class="ln-i"><span class="ln-ic">&#x2261;</span> Report Builder</div>
+              <div class="ln-sl">Reports</div>
+              <div class="ln-i"><span class="ln-ic">&#x2713;</span> Actuals Report</div>
+              <div class="ln-i"><span class="ln-ic">$</span> Cost Report</div>
+            </div>
+            <div class="app-m">
+              <div class="app-tb"><div class="app-tb-t">Team Alpha &mdash; Allocations</div><div class="app-tb-a"><div class="btn-s">Export</div><div class="btn-s">Group By</div><div class="btn-s btn-p">+ Allocate</div></div></div>
+              <div class="app-fl">
+                <div class="fl-c">Team: <span class="fl-v">Alpha</span></div>
+                <div class="fl-c">Period: <span class="fl-v">W14&ndash;W21</span></div>
+                <div class="fl-c">Status: <span class="fl-v">Active</span></div>
+                <div class="fl-c" style="border-style:dashed;color:#b0b3cc;">+ Filter</div>
+              </div>
+              <div style="flex:1;display:flex;overflow:auto;">
+                <div style="flex:1;overflow:auto;">
+                  <div class="mg" style="grid-template-columns:135px repeat(8,1fr);">
+                    <div class="mc mh" style="text-align:left;padding-left:10px;">Resource</div>
+                    <div class="mc mh">W14</div><div class="mc mh mh-c">W15</div><div class="mc mh">W16</div><div class="mc mh">W17</div><div class="mc mh">W18</div><div class="mc mh">W19</div><div class="mc mh">W20</div><div class="mc mh">W21</div>
+
+                    <div class="mc mr"><div class="av av-s" style="background:#6366f1;">AS</div><div>A. Sharma<span class="mr-r">Sr. Consultant</span></div></div>
+                    <div class="mc c5">1.0</div><div class="mc c5">1.0</div><div class="mc co co-p">1.2</div><div class="mc co co-p">1.3</div><div class="mc c4">0.8</div><div class="mc c2">0.5</div><div class="mc c1">0.2</div><div class="mc c0">&mdash;</div>
+
+                    <div class="mc mr"><div class="av av-s" style="background:#0ea5e9;">MC</div><div>M. Chen<span class="mr-r">Lead Analyst</span></div></div>
+                    <div class="mc c2">0.5</div><div class="mc c4">0.8</div><div class="mc c5">1.0</div><div class="mc c5">1.0</div><div class="mc c5">1.0</div><div class="mc c4">0.8</div><div class="mc c4">0.8</div><div class="mc c3">0.7</div>
+
+                    <div class="mc mr"><div class="av av-s" style="background:#f59e0b;">RP</div><div>R. Patel<span class="mr-r">Consultant</span></div></div>
+                    <div class="mc c0">&mdash;</div><div class="mc c1">0.2</div><div class="mc c2">0.5</div><div class="mc c4">0.8</div><div class="mc c5">1.0</div><div class="mc c5">1.0</div><div class="mc c5">1.0</div><div class="mc c5">1.0</div>
+
+                    <div class="mc mr"><div class="av av-s" style="background:#8b5cf6;">JM</div><div>J. M&uuml;ller<span class="mr-r">Sr. Engineer</span></div></div>
+                    <div class="mc c4">0.8</div><div class="mc c4">0.8</div><div class="mc c2">0.5</div><div class="mc c1">0.2</div><div class="mc c0">&mdash;</div><div class="mc c1">0.3</div><div class="mc c2">0.5</div><div class="mc c4">0.8</div>
+
+                    <div class="mc mr"><div class="av av-s" style="background:#ec4899;">SK</div><div>S. Kim<span class="mr-r">Analyst</span></div></div>
+                    <div class="mc c5">1.0</div><div class="mc co co-p">1.1</div><div class="mc c5">1.0</div><div class="mc c4">0.8</div><div class="mc c2">0.5</div><div class="mc c0">&mdash;</div><div class="mc c0">&mdash;</div><div class="mc c1">0.3</div>
+
+                    <div class="mc mr"><div class="av av-s" style="background:#14b8a6;">DN</div><div>D. Nakamura<span class="mr-r">Consultant</span></div></div>
+                    <div class="mc c3">0.7</div><div class="mc c3">0.7</div><div class="mc c4">0.8</div><div class="mc c5">1.0</div><div class="mc c5">1.0</div><div class="mc c4">0.8</div><div class="mc c3">0.7</div><div class="mc c2">0.5</div>
+                  </div>
+                </div>
+                <div class="aip">
+                  <div class="aip-h"><div class="aip-badge"><span class="aip-dot"></span> AI Summary</div><div class="aip-fresh">2m ago</div></div>
+                  <div class="aip-sc">
+                    <div class="asc asc-g"><div class="asc-v">84</div><div class="asc-l">Engage</div><div class="asc-t">&#x25B2;+3</div></div>
+                    <div class="asc asc-w"><div class="asc-v">62</div><div class="asc-l">Align</div><div class="asc-t">&#x25BC;-5</div></div>
+                    <div class="asc asc-r"><div class="asc-v">41</div><div class="asc-l">Health</div><div class="asc-t">&#x25BC;-12</div></div>
+                  </div>
+                  <div class="aip-b">
+                    <div class="ai-txt"><strong>Team Alpha</strong> shows strong engagement but declining health driven by overallocations in W16&ndash;17.</div>
+                    <div class="ai-alert"><span>&#x26A0;</span> <span><strong>Sharma</strong> at 1.3 FTE W17 — reduce Atlas by 0.3</span></div>
+                    <div class="ai-rec"><span>&#x2192;</span> <span><strong>M&uuml;ller</strong> bench W18 — pre-staff for Vega</span></div>
+                    <div class="ai-txt" style="margin-top:6px;"><strong>Kim</strong> drops to bench W19&ndash;20. Alignment improves with Grow project.</div>
+                    <div class="ai-chips">
+                      <span class="ai-ch">3 conflicts</span><span class="ai-ch">2 bench</span><span class="ai-ch">6 resources</span><span class="ai-ch">4 projects</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scr-annos" style="margin-top:.75rem;">
+          <div class="scr-anno"><span class="anno-dot ad-1">1</span> Heat-map cells — number + color intensity for dual encoding</div>
+          <div class="scr-anno"><span class="anno-dot ad-2">2</span> AI panel sits inline — ambient intelligence, no context-switch</div>
+          <div class="scr-anno"><span class="anno-dot ad-3">3</span> Overallocated cells pulse to draw attention without disrupting scan</div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: PORTFOLIO -->
+      <div class="scr-block">
+        <div class="scr-meta"><span class="scr-num">Screen 02</span><span class="scr-name" style="color:white;">Portfolio Dashboard — Strategic Layer</span></div>
+        <div class="scr-desc" style="color:rgba(255,255,255,.5);">Layer 1 for executives. Aggregate scores scannable in 30 seconds. Click any project to drill down to team allocations.</div>
+
+        <div class="scr-frame">
+          <div class="scr-chrome"><div class="scr-dot sd-r"></div><div class="scr-dot sd-y"></div><div class="scr-dot sd-g"></div><span class="scr-url">app.cioptimize.com/portfolio</span></div>
+          <div class="scr-body">
+            <div class="app-sb"><div class="sb-logo">CI</div><div class="sb-i on">&#x25A3;</div><div class="sb-i">&#x2630;</div><div class="sb-i">&#x2B21;</div><div class="sb-i">&#x2261;</div><div class="sb-i">&#x2699;</div><div style="flex:1"></div><div class="sb-i">?</div></div>
+            <div class="app-ln">
+              <div class="ln-sl">Layer 1 &middot; Strategic</div>
+              <div class="ln-i on"><span class="ln-ic">&#x25A3;</span> Portfolio Dashboard</div>
+              <div class="ln-i"><span class="ln-ic">&#x2606;</span> Project Scores</div>
+              <div class="ln-i"><span class="ln-ic">&#x2728;</span> AI Insights Hub</div>
+              <div class="ln-i"><span class="ln-ic">&#x2248;</span> Engagement Overview</div>
+            </div>
+            <div class="app-m">
+              <div class="app-tb"><div class="app-tb-t">Portfolio Dashboard</div><div class="app-tb-a"><div class="btn-s">This Quarter</div><div class="btn-s">Export</div></div></div>
+              <div style="flex:1;background:#f8f9fc;overflow:auto;">
+                <div style="display:flex;gap:8px;padding:14px 16px;flex-wrap:wrap;">
+                  <div style="flex:1;min-width:90px;padding:12px;border-radius:9px;border:1px solid #e4e5ed;background:white;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.42rem;text-transform:uppercase;letter-spacing:.08em;color:#9b9ebb;">Projects</span><span style="font-size:.38rem;padding:1px 4px;border-radius:2px;background:var(--teal-w);color:var(--teal);font-family:'JetBrains Mono',monospace;">&#x25B2;2</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1;color:var(--ink);">12</div>
+                  </div>
+                  <div style="flex:1;min-width:90px;padding:12px;border-radius:9px;border:1px solid #e4e5ed;background:white;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.42rem;text-transform:uppercase;letter-spacing:.08em;color:#9b9ebb;">Avg Health</span><span style="font-size:.38rem;padding:1px 4px;border-radius:2px;background:var(--rose-w);color:var(--rose);font-family:'JetBrains Mono',monospace;">&#x25BC;4</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1;color:var(--amber);">67</div>
+                  </div>
+                  <div style="flex:1;min-width:90px;padding:12px;border-radius:9px;border:1px solid #e4e5ed;background:white;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.42rem;text-transform:uppercase;letter-spacing:.08em;color:#9b9ebb;">Utilization</span><span style="font-size:.38rem;padding:1px 4px;border-radius:2px;background:var(--teal-w);color:var(--teal);font-family:'JetBrains Mono',monospace;">&#x25B2;3%</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1;color:var(--teal);">89%</div>
+                  </div>
+                  <div style="flex:1;min-width:90px;padding:12px;border-radius:9px;border:1px solid #e4e5ed;background:white;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.42rem;text-transform:uppercase;letter-spacing:.08em;color:#9b9ebb;">Conflicts</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1;color:var(--rose);">5</div>
+                  </div>
+                </div>
+                <div style="margin:0 16px 14px;border:1px solid #e4e5ed;border-radius:9px;overflow:hidden;background:white;">
+                  <div style="display:grid;grid-template-columns:1.6fr .6fr .6fr .6fr .5fr;font-size:.62rem;background:#f5f6fa;font-family:'JetBrains Mono',monospace;font-size:.42rem;text-transform:uppercase;letter-spacing:.06em;color:#9b9ebb;font-weight:600;border-bottom:1px solid #ecedf3;">
+                    <div style="padding:8px 10px;">Project</div><div style="padding:8px 6px;">Engage</div><div style="padding:8px 6px;">Align</div><div style="padding:8px 6px;">Health</div><div style="padding:8px 6px;">People</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1.6fr .6fr .6fr .6fr .5fr;font-size:.62rem;border-bottom:1px solid #f0f1f6;">
+                    <div style="padding:8px 10px;font-weight:600;display:flex;align-items:center;gap:5px;">Project Atlas <span style="font-family:'JetBrains Mono',monospace;font-size:.38rem;padding:1px 5px;border-radius:2px;background:var(--accent-w);color:var(--accent);">Transform</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#f0fdf9;color:var(--teal);">87</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#f0fdf9;color:var(--teal);">79</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fffbeb;color:var(--amber);">58</span></div>
+                    <div style="padding:8px 6px;color:var(--slate);">6</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1.6fr .6fr .6fr .6fr .5fr;font-size:.62rem;border-bottom:1px solid #f0f1f6;">
+                    <div style="padding:8px 10px;font-weight:600;display:flex;align-items:center;gap:5px;">Project Horizon <span style="font-family:'JetBrains Mono',monospace;font-size:.38rem;padding:1px 5px;border-radius:2px;background:var(--accent-w);color:var(--accent);">Transform</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#f0fdf9;color:var(--teal);">92</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#f0fdf9;color:var(--teal);">84</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#f0fdf9;color:var(--teal);">76</span></div>
+                    <div style="padding:8px 6px;color:var(--slate);">4</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1.6fr .6fr .6fr .6fr .5fr;font-size:.62rem;border-bottom:1px solid #f0f1f6;">
+                    <div style="padding:8px 10px;font-weight:600;display:flex;align-items:center;gap:5px;">Project Vega <span style="font-family:'JetBrains Mono',monospace;font-size:.38rem;padding:1px 5px;border-radius:2px;background:var(--teal-w);color:var(--teal);">Grow</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fffbeb;color:var(--amber);">64</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fffbeb;color:var(--amber);">55</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fff1f2;color:var(--rose);">32</span></div>
+                    <div style="padding:8px 6px;color:var(--slate);">3</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1.6fr .6fr .6fr .6fr .5fr;font-size:.62rem;">
+                    <div style="padding:8px 10px;font-weight:600;display:flex;align-items:center;gap:5px;">Data Platform <span style="font-family:'JetBrains Mono',monospace;font-size:.38rem;padding:1px 5px;border-radius:2px;background:var(--accent-w);color:var(--accent);">Transform</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fffbeb;color:var(--amber);">59</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fff1f2;color:var(--rose);">38</span></div>
+                    <div style="padding:8px 6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;padding:2px 6px;border-radius:4px;background:#fff1f2;color:var(--rose);">29</span></div>
+                    <div style="padding:8px 6px;color:var(--slate);">5</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scr-annos" style="margin-top:.75rem;">
+          <div class="scr-anno"><span class="anno-dot ad-1">1</span> Score cards give execs a 30-second health check with trend arrows</div>
+          <div class="scr-anno"><span class="anno-dot ad-4">2</span> Color-coded score pills let executives scan for at-risk projects instantly</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPONENT THINKING ═══ -->
+<section class="fu">
+  <div class="container">
+    <div class="sl">My Component Thinking</div>
+    <h2 class="st">The pixel-level decisions that make it feel right</h2>
+    <div class="sb">
+      <p>Product decisions set direction. Component decisions determine whether users <strong>trust the interface</strong>. Here are the granular UI choices I made — each with the rejected alternative that proves the thinking.</p>
+    </div>
+
+    <div class="cd-grid">
+
+      <div class="cd">
+        <div class="cd-vis">
+          <div style="display:flex;gap:3px;align-items:flex-end;">
+            <div><div style="width:52px;height:34px;border-radius:3px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#c5c7d6;">&mdash;</div><div style="font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--muted);text-align:center;margin-top:2px;">0</div></div>
+            <div><div style="width:52px;height:34px;border-radius:3px;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#4a6fd4;">.2</div><div style="font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--muted);text-align:center;margin-top:2px;">Low</div></div>
+            <div><div style="width:52px;height:34px;border-radius:3px;background:#bfdbfe;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#2563eb;">.5</div><div style="font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--muted);text-align:center;margin-top:2px;">Med</div></div>
+            <div><div style="width:52px;height:34px;border-radius:3px;background:#93c5fd;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#1d4ed8;">.8</div><div style="font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--muted);text-align:center;margin-top:2px;">High</div></div>
+            <div><div style="width:52px;height:34px;border-radius:3px;background:#60a5fa;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:white;font-weight:600;">1.0</div><div style="font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--muted);text-align:center;margin-top:2px;">Full</div></div>
+            <div><div style="width:52px;height:34px;border-radius:3px;background:#fecaca;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#dc2626;font-weight:700;">1.2</div><div style="font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--muted);text-align:center;margin-top:2px;">Over</div></div>
+          </div>
+        </div>
+        <div class="cd-bod">
+          <span class="cd-tag cdt-g">Grid</span>
+          <div class="cd-t">Heat-Map Cell Calibration</div>
+          <div class="cd-r">I tested 3, 5, 7, and 9 gradient steps. <strong>5 semantic levels + 1 red warning</strong> hit the sweet spot — each visually distinct. Red uses a distinct hue shift (not darker blue) to break the spectrum and trigger peripheral vision detection.</div>
+          <div class="cd-sp"><span class="cd-s">48&times;36px min</span><span class="cd-s">Mono 0.6rem</span><span class="cd-s">5 blue + 1 red</span></div>
+        </div>
+      </div>
+
+      <div class="cd">
+        <div class="cd-vis">
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="text-align:center;"><div class="av" style="width:18px;height:18px;font-size:.35rem;background:#6366f1;">AS</div><div style="font-family:'JetBrains Mono',monospace;font-size:.34rem;color:var(--muted);margin-top:2px;">Grid</div></div>
+            <div style="text-align:center;"><div class="av" style="width:24px;height:24px;font-size:.42rem;background:#0ea5e9;">MC</div><div style="font-family:'JetBrains Mono',monospace;font-size:.34rem;color:var(--muted);margin-top:2px;">Card</div></div>
+            <div style="text-align:center;"><div class="av" style="width:40px;height:40px;font-size:.72rem;background:#f59e0b;">RP</div><div style="font-family:'JetBrains Mono',monospace;font-size:.34rem;color:var(--muted);margin-top:2px;">Detail</div></div>
+          </div>
+        </div>
+        <div class="cd-bod">
+          <span class="cd-tag cdt-g">Identity</span>
+          <div class="cd-t">Avatar System: Initials + Hash Color</div>
+          <div class="cd-r"><strong>Initials over photos</strong> — render at any size, no upload burden. Color via <strong>deterministic hash</strong> of resource ID (8 hues). Same person = same color everywhere. Circles not squircles — squircle read as &ldquo;app icon.&rdquo;</div>
+          <div class="cd-sp"><span class="cd-s">4 sizes: 18/24/28/40px</span><span class="cd-s">8-hue hash</span><span class="cd-s">Always circular</span></div>
+        </div>
+      </div>
+
+      <div class="cd">
+        <div class="cd-vis">
+          <div style="display:flex;gap:3px;">
+            <div style="padding:3px 7px;border-radius:3px;background:#f5f6fa;font-family:'JetBrains Mono',monospace;font-size:.45rem;color:#9b9ebb;">W14</div>
+            <div style="padding:3px 7px;border-radius:3px;background:#eef0ff;color:var(--accent);font-weight:600;border:1px solid #c7d2fe;font-family:'JetBrains Mono',monospace;font-size:.45rem;">W15</div>
+            <div style="padding:3px 7px;border-radius:3px;background:#f5f6fa;font-family:'JetBrains Mono',monospace;font-size:.45rem;color:#9b9ebb;">W16</div>
+          </div>
+        </div>
+        <div class="cd-bod">
+          <span class="cd-tag cdt-n">Navigation</span>
+          <div class="cd-t">Week Badge + Current Highlight</div>
+          <div class="cd-r">Consulting firms think in <strong>week numbers</strong>. Current week uses <strong>wash + border + bold</strong> — tested outline alone (too subtle) and fill alone (confused with selected state). Hover reveals full date range.</div>
+          <div class="cd-sp"><span class="cd-s">Format: W{nn}</span><span class="cd-s">Wash + border + bold</span><span class="cd-s">Hover: date range</span></div>
+        </div>
+      </div>
+
+      <div class="cd">
+        <div class="cd-vis">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 7px;border-radius:4px;background:var(--teal-w);font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--teal);"><span style="width:4px;height:4px;border-radius:50%;background:var(--teal);"></span> Fresh &middot; 2m ago</div>
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 7px;border-radius:4px;background:var(--amber-w);font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--amber);"><span style="width:4px;height:4px;border-radius:50%;background:var(--amber);"></span> Stale &middot; Refresh</div>
+            <div style="display:flex;align-items:center;gap:4px;padding:3px 7px;border-radius:4px;background:var(--accent-w);font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--accent);"><span style="width:4px;height:4px;border-radius:50%;background:var(--accent);animation:blink 1.5s infinite;"></span> Computing&hellip;</div>
+          </div>
+        </div>
+        <div class="cd-bod">
+          <span class="cd-tag cdt-a">AI</span>
+          <div class="cd-t">5-State AI Freshness Badge</div>
+          <div class="cd-r">Trust collapses when users can&rsquo;t tell if AI data is current. I designed a <strong>five-state machine</strong>: fresh, stale (with one-click refresh), never generated, computing (animated — prevents re-clicking), and just-refreshed (highlights deltas).</div>
+          <div class="cd-sp"><span class="cd-s">5 states</span><span class="cd-s">Animated dot</span><span class="cd-s">1-click refresh CTA</span></div>
+        </div>
+      </div>
+
+      <div class="cd">
+        <div class="cd-vis">
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+            <div style="display:flex;gap:4px;">
+              <div style="font-family:'DM Sans',sans-serif;font-size:.52rem;padding:4px 8px;border-radius:5px;background:var(--accent);color:white;border:1px solid var(--accent);font-weight:500;">Primary</div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:.52rem;padding:4px 8px;border-radius:5px;background:white;color:#5a5d7a;border:1px solid #d4d6e0;font-weight:500;">Secondary</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <div style="font-family:'DM Sans',sans-serif;font-size:.52rem;padding:4px 8px;border-radius:5px;background:var(--teal);color:white;border:1px solid var(--teal);font-weight:500;">Confirm</div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:.52rem;padding:4px 8px;border-radius:5px;background:white;color:#b0b3cc;border:1px dashed #e4e5ed;font-weight:500;">+ Add</div>
+            </div>
+          </div>
+        </div>
+        <div class="cd-bod">
+          <span class="cd-tag cdt-n">Action</span>
+          <div class="cd-t">Button Hierarchy: 1 Primary Max</div>
+          <div class="cd-r"><strong>Strict one-primary rule per view.</strong> All buttons same height (30px) — hierarchy through color only, not size. Dashed border for &ldquo;Add&rdquo; suggests incompleteness. Tested multiple primaries — <strong>users froze</strong> deciding which to click.</div>
+          <div class="cd-sp"><span class="cd-s">30px uniform</span><span class="cd-s">1 primary max</span><span class="cd-s">Dashed = add</span></div>
+        </div>
+      </div>
+
+      <div class="cd">
+        <div class="cd-vis">
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+            <div style="display:flex;gap:3px;">
+              <div class="fl-c">Team: <span class="fl-v">Alpha</span></div>
+              <div class="fl-c">Period: <span class="fl-v">W14&ndash;21</span></div>
+            </div>
+            <div class="fl-c" style="background:#fff1f2;border-color:#fecdd3;"><span style="color:var(--rose);">Over:</span> <span style="color:var(--rose);font-weight:500;">Yes</span> <span style="color:var(--rose);margin-left:2px;">&times;</span></div>
+          </div>
+        </div>
+        <div class="cd-bod">
+          <span class="cd-tag cdt-t">Filter</span>
+          <div class="cd-t">Inline Filter Chips: Always Visible</div>
+          <div class="cd-r"><strong>Key:Value format</strong> (Team: Alpha) makes semantics explicit. Filters always visible — hidden dropdowns caused &ldquo;why am I only seeing 5 people?&rdquo; confusion. Alert-condition filters get rose tint, consistent with overallocation language.</div>
+          <div class="cd-sp"><span class="cd-s">Key: Value</span><span class="cd-s">Dismissible &times;</span><span class="cd-s">Semantic color</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tp tp-teal" style="margin-top:1.5rem;">
+      <div class="tp-label">Interview Talking Point</div>
+      <strong>How I think at the component level:</strong> Every component decision traces back to a research finding or a failed prototype iteration. The heat-map cell calibration, for example, went through 4 rounds of testing (3/5/7/9 steps) before I found the sweet spot. I don&rsquo;t design by instinct — I design by testing hypotheses against observed behavior.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="alt fu">
+  <div class="container">
+    <div class="sl">Results I Delivered</div>
+    <h2 class="st">Measured impact across pilot teams</h2>
+    <div class="sb">
+      <p>Outcomes measured during initial deployment, supplemented with qualitative feedback from validation sessions across all three persona types.</p>
+    </div>
+    <div class="out-grid">
+      <div class="out-card"><div class="out-icon">&#x26A1;</div><h4>4&times; Planning Velocity</h4><p>Heat-map grid + inline editing reduced allocation planning from <strong>days of email coordination to minutes</strong> of direct manipulation. Managers recovered a full day per week.</p></div>
+      <div class="out-card"><div class="out-icon">&#x1F6E1;&#xFE0F;</div><h4>68% Fewer Conflicts</h4><p>Real-time overallocation detection caught <strong>conflicts before commitment</strong>. Shifted from reactive firefighting to proactive prevention.</p></div>
+      <div class="out-card"><div class="out-icon">&#x1F916;</div><h4>Ambient AI Adoption</h4><p>Embedding AI into existing views achieved <strong>high engagement without behavior change</strong>. Users don&rsquo;t &ldquo;use AI&rdquo; — they just see smarter data.</p></div>
+      <div class="out-card"><div class="out-icon">&#x1F4D0;</div><h4>23 Reusable Patterns</h4><p>Established a living design system of <strong>23 patterns and 6 component specs</strong> that accelerates new feature delivery by ~40%.</p></div>
+      <div class="out-card"><div class="out-icon">&#x1F50D;</div><h4>Seconds, Not Hours</h4><p>Compliance audit reports went from <strong>hours of manual compilation to seconds</strong> via saveable filter states in the change log.</p></div>
+      <div class="out-card"><div class="out-icon">&#x1F9E0;</div><h4>3-Layer IA Validated</h4><p>All three personas navigated the progressive disclosure IA <strong>successfully in validation</strong> — execs at L1, managers at L2, ICs at L3.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REFLECTIONS ═══ -->
+<section class="fu">
+  <div class="container">
+    <div class="sl">My Reflections</div>
+    <h2 class="st">What I&rsquo;m proud of — and what I&rsquo;d do differently</h2>
+    <div class="ref-grid">
+      <div class="ref wins">
+        <div class="ref-label">What Worked</div>
+        <div class="ref-item">Ambient AI strategy eliminated adoption friction — users encountered intelligence without changing behavior</div>
+        <div class="ref-item">HTML-first prototyping caught data-density issues wireframes would have missed</div>
+        <div class="ref-item">Three-layer IA naturally served three persona types without role-based silos</div>
+        <div class="ref-item">Heat-map encoding gave the platform a distinctive visual identity</div>
+        <div class="ref-item">Split-panel pattern proved reusable across multiple complex workflows</div>
+        <div class="ref-item">Screenshot-driven iteration enabled rapid feedback with minimal meetings</div>
+      </div>
+      <div class="ref grow">
+        <div class="ref-label">What I&rsquo;d Iterate On</div>
+        <div class="ref-item">Earlier accessibility auditing — color-dependent encoding needs non-color indicators for colorblind users</div>
+        <div class="ref-item">More structured usability testing with timed tasks, not just stakeholder walkthroughs</div>
+        <div class="ref-item">Design tokens should have been formalized earlier, not extracted post-hoc</div>
+        <div class="ref-item">Mobile/tablet responsiveness was deprioritized — managers check allocations in meetings</div>
+        <div class="ref-item">Onboarding flow design deferred — the IA needs a guided first-run experience</div>
+        <div class="ref-item">Deeper AI engagement metrics — did summaries change decisions, or just get views?</div>
+      </div>
+    </div>
+    <div class="tp tp-rose" style="margin-top:1.5rem;">
+      <div class="tp-label">Interview Talking Point</div>
+      <strong>My growth mindset:</strong> I share what I&rsquo;d do differently because it shows I&rsquo;m still learning from this project. The accessibility gap is the one I&rsquo;m most focused on resolving — I&rsquo;ve already started designing pattern variations with texture and shape indicators alongside color for the next iteration.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KEY PRINCIPLES ═══ -->
+<section class="alt fu">
+  <div class="container">
+    <div class="sl">My Design Principles</div>
+    <h2 class="st">Six tenets I established for the team</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-top:2rem;counter-reset:p;">
+      <div style="background:var(--srf);padding:1.5rem;counter-increment:p;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--bdr);margin-bottom:.5rem;">01</div>
+        <h4 style="font-size:.9rem;margin-bottom:.3rem;">Decisions Over Data</h4>
+        <p style="font-size:.72rem;color:var(--muted);line-height:1.5;">Every view answers &ldquo;what should I do next?&rdquo; not &ldquo;here is data.&rdquo;</p>
+      </div>
+      <div style="background:var(--srf);padding:1.5rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--bdr);margin-bottom:.5rem;">02</div>
+        <h4 style="font-size:.9rem;margin-bottom:.3rem;">Progressive Disclosure</h4>
+        <p style="font-size:.72rem;color:var(--muted);line-height:1.5;">Three layers. No role gets overwhelmed by irrelevant detail.</p>
+      </div>
+      <div style="background:var(--srf);padding:1.5rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--bdr);margin-bottom:.5rem;">03</div>
+        <h4 style="font-size:.9rem;margin-bottom:.3rem;">Transparent Intelligence</h4>
+        <p style="font-size:.72rem;color:var(--muted);line-height:1.5;">AI always shows freshness, confidence, and provenance. Trust through interrogability.</p>
+      </div>
+      <div style="background:var(--srf);padding:1.5rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--bdr);margin-bottom:.5rem;">04</div>
+        <h4 style="font-size:.9rem;margin-bottom:.3rem;">Inline, Not Siloed</h4>
+        <p style="font-size:.72rem;color:var(--muted);line-height:1.5;">Intelligence lives where decisions happen. Never behind a separate tab.</p>
+      </div>
+      <div style="background:var(--srf);padding:1.5rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--bdr);margin-bottom:.5rem;">05</div>
+        <h4 style="font-size:.9rem;margin-bottom:.3rem;">Restrained Aesthetics</h4>
+        <p style="font-size:.72rem;color:var(--muted);line-height:1.5;">Dense data, calm design. Every pixel earns its place.</p>
+      </div>
+      <div style="background:var(--srf);padding:1.5rem;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--bdr);margin-bottom:.5rem;">06</div>
+        <h4 style="font-size:.9rem;margin-bottom:.3rem;">Confidence Through Context</h4>
+        <p style="font-size:.72rem;color:var(--muted);line-height:1.5;">Show the full impact chain. Managers commit with confidence, not hope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA / CONTACT ═══ -->
+<section class="cta-block">
+  <h2>Let&rsquo;s talk about this work</h2>
+  <p class="cta-sub">I&rsquo;m looking for my next opportunity to design complex, data-rich enterprise products where AI and UX intersect. If this kind of thinking excites you, I&rsquo;d love to connect.</p>
+  <div class="cta-links">
+    <a href="mailto:your@email.com" class="cta-btn cta-primary">Get in Touch</a>
+    <a href="#" class="cta-btn cta-secondary">Download Resume</a>
+    <a href="#" class="cta-btn cta-secondary">LinkedIn</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>CIOptimize &middot; UX Case Study &middot; Product Design &amp; UX Leadership &middot; 2024 &ndash; Present &middot; Product in Stealth</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(n=>{if(n.isIntersecting)n.target.classList.add('v')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
